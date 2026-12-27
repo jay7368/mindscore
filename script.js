@@ -1,6 +1,6 @@
 /* ============ CONFIG ============ */
 // Your FastAPI backend (uvicorn default port is 8000).
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = '';
 // Set both ONLY after verifying the target's score scale; otherwise no gauge is drawn.
 const SCORE_MIN = null, SCORE_MAX = null;
 
