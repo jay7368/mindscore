@@ -1,0 +1,8 @@
+.venv*/
+__pycache__/
+.idea/
+*.zip
+*.exe
+facial_expression/
+face_recognition/
+Humans_face_dataset/

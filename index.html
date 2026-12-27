@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindScore – Wellbeing Score Estimate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#home">🌿 MindScore</a>
+    <button id="menuBtn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="navLinks" aria-label="Main">
+      <a href="#home">Home</a><a href="#assessment">Assessment</a><a href="#dashboard">Dashboard</a><a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page">
+      <div class="hero">
+        <div>
+          <h1>Understand Your Wellbeing, One Step at a Time.</h1>
+          <p class="lead">Answer a short questionnaire about your lifestyle and social media habits. A trained machine learning model returns an estimated mental health score you can reflect on.</p>
+          <div class="row"><a class="btn primary" href="#assessment">Start Assessment</a><a class="btn ghost" href="#how">Learn More</a></div>
+        </div>
+        <div class="card preview" aria-hidden="true">
+          <small>Dashboard preview (sample layout)</small>
+          <div class="big">0.0</div>
+          <div class="bar"><span style="width:60%"></span></div>
+          <div class="chips"><span>Sleep</span><span>Activity</span><span>Usage</span></div>
+        </div>
+      </div>
+      <h2 id="how" class="center">How it works</h2>
+      <ol class="grid3">
+        <li class="card"><h3>1. Share a few details</h3><p>Answer questions about habits, social media use, sleep and stress.</p></li>
+        <li class="card"><h3>2. The model estimates</h3><p>The trained model on the server calculates a score from your answers.</p></li>
+        <li class="card"><h3>3. Review your result</h3><p>See your score, your inputs, and general wellbeing ideas.</p></li>
+      </ol>
+      <div class="grid3 sage">
+        <div><h3>Privacy first</h3><p>Answers go only to the prediction server and are not stored by this app.</p></div>
+        <div><h3>Responsible AI</h3><p>We show what the model returns, with no invented labels or confidence figures.</p></div>
+        <div><h3>Wellbeing awareness</h3><p>A score is a starting point for reflection, never a verdict.</p></div>
+      </div>
+      <p class="disclaimer">This is an informational estimate from a machine learning model, not a medical diagnosis. If you have serious concerns about your mental health, please talk to a qualified mental health professional.</p>
+    </section>
+
+    <section id="assessment" class="page narrow">
+      <h1>Assessment</h1>
+      <p id="stepInfo" class="muted"></p>
+      <ol id="progress" class="progress" aria-label="Assessment progress"></ol>
+      <form id="form" class="card" novalidate>
+        <h2 id="sectionTitle"></h2>
+        <div id="fields"></div>
+        <div id="apiError" role="alert" class="error-box" hidden></div>
+        <div class="row between">
+          <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+          <div class="row">
+            <button type="button" id="prevBtn" class="btn ghost">Previous</button>
+            <button type="button" id="nextBtn" class="btn primary">Next</button>
+            <button type="submit" id="submitBtn" class="btn primary">Predict Score</button>
+          </div>
+        </div>
+      </form>
+      <p class="disclaimer">Informational estimate only, not a medical diagnosis.</p>
+    </section>
+
+    <section id="results" class="page narrow">
+      <h1>Your result</h1>
+      <div class="card"><p class="muted">Predicted mental health score</p><div id="scoreValue" class="big"></div><div id="scoreTime" class="muted"></div><div id="gauge"></div></div>
+      <p>This number is the model's estimate based on your answers. It is not a diagnosis and does not identify any condition. Use it as a prompt for reflection.</p>
+      <div class="card"><h2>Your answers</h2><dl id="answers" class="dl"></dl></div>
+      <h2>General wellbeing ideas</h2><div id="tips"></div>
+      <div class="row"><a class="btn primary" href="#assessment" data-retake>Retake assessment</a><a class="btn ghost" href="#dashboard">Back to dashboard</a></div>
+      <p class="disclaimer">If you have serious concerns, please consult a qualified mental health professional.</p>
+    </section>
+
+    <section id="dashboard" class="page narrow">
+      <h1>Welcome back</h1>
+      <p class="muted">There are no accounts or saved records. This dashboard shows only assessments completed in this browser session and clears when you refresh or close the page.</p>
+      <div class="row"><a class="btn primary" href="#assessment" data-retake>New assessment</a><a class="btn ghost" id="viewLatest" href="#results">View latest result</a></div>
+      <div id="dashEmpty" class="card center"><strong>No assessments yet</strong><p class="muted">Complete an assessment to see your score here.</p></div>
+      <div id="dashData" hidden>
+        <div class="card"><p class="muted">Latest prediction</p><div id="dashScore" class="big"></div><div id="dashTime" class="muted"></div></div>
+        <div class="card"><h2>Scores this session</h2><div id="chart"></div></div>
+      </div>
+      <div class="card"><h2>Mental wellness basics</h2><ul><li>Regular sleep, movement and time away from screens support everyday wellbeing.</li><li>Talking with people you trust can make hard periods easier.</li><li>A qualified professional can help if difficult feelings persist.</li></ul></div>
+    </section>
+
+    <section id="about" class="page narrow">
+      <h1>About MindScore</h1>
+      <div class="card"><h2>Project overview</h2><p>MindScore is a web interface for a machine learning model that estimates a mental health score from age, background, social media habits, sleep, activity and stress.</p></div>
+      <div class="card"><h2>How prediction works</h2><p>The model learned statistical patterns from past examples. Your answers are sent to a Python (FastAPI) server, the saved model runs there, and a single number is returned.</p></div>
+      <div class="card"><h2>Privacy and data handling</h2><p>Answers are sent only to the prediction server you configure. This app does not save them to a database, browser storage or analytics service. Results stay in memory until you refresh. If you host the backend, check its own logging settings.</p></div>
+      <div class="card"><h2>Limitations</h2><p>The model reflects its training data and may not represent you. It uses a limited set of inputs and does not know your history, health or circumstances. Treat the number as a rough estimate.</p></div>
+      <div class="card"><h2>Mental health disclaimer</h2><p>This tool does not diagnose, treat or detect any condition. If you are worried or in distress, please contact a qualified mental health professional or local emergency services.</p></div>
+    </section>
+  </main>
+  <footer>MindScore gives informational estimates only and is not a medical diagnosis.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
